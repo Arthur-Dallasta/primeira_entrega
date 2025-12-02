@@ -1,0 +1,258 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2025-10-22T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2025.1.0",
+  "resources": [
+    {
+      "_id": "env_1",
+      "_type": "environment",
+      "parentId": "wrk_1",
+      "modified": 0,
+      "created": 0,
+      "name": "Environment",
+      "data": {
+        "base_url": "http://localhost:8081/avaliador-de-projetos",
+        "token": ""
+      },
+      "isPrivate": false
+    },
+    {
+      "_id": "req_login",
+      "_type": "request",
+      "parentId": "wrk_1",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ base_url }}/login",
+      "name": "Login (obter token)",
+      "description": "POST - body: { \"email\": \"admin@local\", \"senha\": \"admin123\" }\nRetorna JSON { \"token\": \"...\" }.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"admin@local\",\n  \"senha\": \"admin123\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_list_categorias",
+      "_type": "request",
+      "parentId": "wrk_1",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ base_url }}/categoria/listar",
+      "name": "Listar Categorias",
+      "method": "GET",
+      "headers": []
+    },
+    {
+      "_id": "req_create_categoria",
+      "_type": "request",
+      "parentId": "wrk_1",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ base_url }}/categoria",
+      "name": "Criar Categoria (auth)",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Eletrônicos\",\n  \"descricao\": \"Categoria para eletrônicos\"\n}"
+      },
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ]
+    },
+    {
+      "_id": "req_desativar_categoria",
+      "_type": "request",
+      "parentId": "wrk_1",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ base_url }}/categoria/1/desativar",
+      "name": "Desativar Categoria (auth)",
+      "method": "PUT",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ token }}" }]
+    },
+    {
+      "_id": "req_list_produtos",
+      "_type": "request",
+      "parentId": "wrk_1",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ base_url }}/produto/listar",
+      "name": "Listar Produtos",
+      "method": "GET",
+      "headers": []
+    },
+    {
+      "_id": "req_create_produto",
+      "_type": "request",
+      "parentId": "wrk_1",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ base_url }}/produto",
+      "name": "Criar Produto (auth)",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Smartphone X\",\n  \"descricao\": \"Linha X\",\n  \"preco\": 1999.90,\n  \"quantidade\": 10,\n  \"categoriaId\": 1,\n  \"codigoBarras\": \"1234567890123\"\n}"
+      },
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ]
+    },
+    {
+      "_id": "req_get_produto",
+      "_type": "request",
+      "parentId": "wrk_1",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ base_url }}/produto/1",
+      "name": "Obter Produto",
+      "method": "GET",
+      "headers": []
+    },
+    {
+      "_id": "req_create_mov",
+      "_type": "request",
+      "parentId": "wrk_1",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ base_url }}/movimentacao",
+      "name": "Criar Movimentação (entrada)",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"tipo\": \"ENTRADA\",\n  \"produto\": { \"id\": 1 },\n  \"quantidade\": 5,\n  \"observacao\": \"Recebimento de estoque\"\n}"
+      },
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ]
+    },
+    {
+      "_id": "req_list_mov",
+      "_type": "request",
+      "parentId": "wrk_1",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ base_url }}/movimentacao/listar",
+      "name": "Listar Movimentações",
+      "method": "GET",
+      "headers": []
+    },
+    {
+      "_id": "req_delete_categoria",
+      "_type": "request",
+      "parentId": "wrk_1",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ base_url }}/categoria/1",
+      "name": "Excluir Categoria (auth)",
+      "method": "DELETE",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ token }}" }]
+    },
+    {
+      "_id": "req_delete_produto",
+      "_type": "request",
+      "parentId": "wrk_1",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ base_url }}/produto/1",
+      "name": "Excluir Produto (auth)",
+      "method": "DELETE",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ token }}" }]
+    },
+    {
+      "_id": "req_delete_movimentacao",
+      "_type": "request",
+      "parentId": "wrk_1",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ base_url }}/movimentacao/1",
+      "name": "Excluir Movimentação (auth)",
+      "method": "DELETE",
+      "headers": [{ "name": "Authorization", "value": "Bearer {{ token }}" }]
+    },
+    {
+      "_id": "wrk_1",
+      "_type": "workspace",
+      "parentId": null,
+      "modified": 0,
+      "created": 0,
+      "name": "Avaliador de Projetos - Testes",
+      "description": "Coleção para testar endpoints básicos do módulo de estoque.\n\nInstruções rápidas para usar endpoints autenticados:\n1) Execute 'Login (obter token)' com { \"email\": \"admin@local\", \"senha\": \"admin123\" }.\n2) No corpo da resposta copie o valor do campo 'token'.\n3) Abra a Environment 'Environment' e defina a variável 'token' com o valor copiado (ou use a função 'Use in Request' do Insomnia).\n4) Execute requests que possuem o header 'Authorization: Bearer {{ token }}'.\n\nExemplos de payloads: para criar produto você pode usar 'categoriaId' (inteiro) ou 'categorias' (array de objetos com id).",
+      "scope": "collection"
+    },
+    {
+      "_id": "req_create_produto_categorias",
+      "_type": "request",
+      "parentId": "wrk_1",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ base_url }}/produto",
+      "name": "Criar Produto com Categorias (auth)",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Smartphone Y\",\n  \"descricao\": \"Linha Y\",\n  \"preco\": 2499.90,\n  \"quantidade\": 5,\n  \"categorias\": [ { \"id\": 1 } ],\n  \"codigoBarras\": \"9876543210987\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_create_produto_invalid_duas_categorias",
+      "_type": "request",
+      "parentId": "wrk_1",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ base_url }}/produto",
+      "name": "Criar Produto inválido - 2 Categorias (auth)",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Produto Invalido\",\n  \"descricao\": \"Teste com duas categorias\",\n  \"preco\": 100.00,\n  \"quantidade\": 1,\n  \"categorias\": [ { \"id\": 1 }, { \"id\": 2 } ],\n  \"codigoBarras\": \"0001112223334\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ]
+    },
+    {
+      "_id": "req_create_produto_valid_categorias_1",
+      "_type": "request",
+      "parentId": "wrk_1",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ base_url }}/produto",
+      "name": "Criar Produto válido - categorias (1 item) (auth)",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Produto Valido\",\n  \"descricao\": \"Teste com 1 categoria\",\n  \"preco\": 150.00,\n  \"quantidade\": 2,\n  \"categorias\": [ { \"id\": 1 } ],\n  \"codigoBarras\": \"0001112223335\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{ token }}" }
+      ]
+    }
+  ]
+}
